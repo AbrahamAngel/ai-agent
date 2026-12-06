@@ -3,3 +3,4 @@ langchain-groq
 langchain-community
 flask
 python-dotenv
+duckduckgo-search

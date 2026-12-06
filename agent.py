@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage, ToolMessage
-from tools import calculator, get_current_time, text_summarizer, word_counter
+from tools import calculator, get_current_time, text_summarizer, word_counter, web_search
 import json
 
 load_dotenv()
@@ -65,6 +65,20 @@ tool_definitions = [
                 "required": ["text"]
             }
         }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "web_search",
+            "description": "Search the web for current information. Use for questions about recent events, facts, or anything you're not sure about.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Search query"}
+                },
+                "required": ["query"]
+            }
+        }
     }
 ]
 
@@ -74,6 +88,7 @@ tool_map = {
     "get_current_time": get_current_time,
     "text_summarizer": text_summarizer,
     "word_counter": word_counter,
+    "web_search": web_search,
 }
 
 # --- Initialize LLM ---
@@ -153,3 +168,5 @@ if __name__ == "__main__":
     print(run_agent("What time is it right now?"))
     print("\n=== Direct Answer Test ===")
     print(run_agent("What is Python?"))
+    print("\n=== Web Search Test ===")
+    print(run_agent("Who is the current president of India?"))
